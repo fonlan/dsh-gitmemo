@@ -2,6 +2,16 @@
 
 The compatibility line lists the DSH host range this version supports.
 
+## 0.5.8
+
+**兼容性**：dsh `^0.1.7-alpha.1 || ^0.2.0-rc.1 || ^0.2.1-alpha.1 || ^0.2.1-rc.2 || ^0.2.1-rc.3 || ^0.2.1-rc.5 || ^0.2.2-rc.3 || ^0.3.0-rc.1` —— 已在 DSH Desktop `0.3.0-rc.1` 上验证（隔离 profile 冷启动通过）。
+
+**变更**
+- 构建基线 `@deepseek-ai/*` 从 `0.2.2-rc.3` 升到 `0.3.0-rc.1`（`@deepseek-ai/cordis` `4.2.0`、`@deepseek-ai/schemastery` `3.20.0`）。
+- 每个 `@deepseek-ai/dsh*` 的 `peerDependencies` 追加 `|| ^0.3.0-rc.1`，`@deepseek-ai/cordis` peer 提到 `^4.2.0`。
+- 保留 `@deepseek-ai/dsh-client-store` 开发依赖（pin `0.3.0-rc.1`）：它虽不再打进宿主 bundle，但 `@deepseek-ai/dsh-client-ui-slots` 的公开类型 re-export 依赖它可解析；缺失会让 slot 相关类型静默退化为 `any`。
+
+**验证**：`typecheck` / `build` / `test`（141 项）全部通过；`src/`、`tests/` 零改动。
 ## 0.5.7
 
 **兼容性**：dsh `^0.1.7-alpha.1 || ^0.2.0-rc.1 || ^0.2.1-alpha.1 || ^0.2.1-rc.2 || ^0.2.1-rc.3 || ^0.2.1-rc.5 || ^0.2.2-rc.3` —— 已在 DSH Desktop `0.2.2-rc.3` 上验证（隔离 profile 冷启动通过）。
